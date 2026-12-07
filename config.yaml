@@ -1,0 +1,20 @@
+# Project configuration
+# NOTE: frame_skip must remain 1 for the strongest privacy coverage.
+detection:
+  scale_factor: 1.1
+  min_neighbors: 5
+  min_size: [30, 30]
+  equalize_histogram: true
+
+anonymization:
+  method: gaussian       # gaussian | pixelate | solid
+  blur_kernel: 51        # odd integer >= 3
+  pixelation_scale: 0.08 # smaller values create stronger pixelation
+  padding: 0.20           # expand face box to cover more surrounding area
+  mask_shape: rectangle # rectangle recommended for privacy
+  solid_color: [0, 0, 0] # BGR
+
+video:
+  resize_width: null     # e.g. 1280; null keeps original width
+  frame_skip: 1          # process every frame for privacy
+  output_fps: null       # null preserves input FPS
